@@ -985,6 +985,10 @@ app.get("/sticker-options/:product_id", async (req, res) => {
       adhesives: opts(config.adhesive_options),
       white_ink: config.white_ink_available === "true" || config.white_ink_available === true,
       pricing_mode: config.pricing_mode || null,
+      // Stock pre-cut sizes (Custom Paper Stickers): price one with
+      // options.precut = its label. Brain uses it for FileMaker pre-cut lines.
+      precut_sizes: parsePrecutSizes(config).filter((p) => p.label)
+        .map(({ label, shape, width, height }) => ({ label, shape, width, height })),
     });
   } catch (err) {
     console.error("❌ Error in /sticker-options:", err.response?.data || err.message);
