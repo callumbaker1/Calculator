@@ -14,6 +14,8 @@ app.use(express.json());
 const allowedOrigins = [
   "https://www.tagshop.co.uk",
   "https://www.stickershop.co.uk",
+  "https://www.stickershop.co", // US market domain
+  "https://stickershop.co",
   "https://stickershop1.myshopify.com",
 ];
 app.use(
