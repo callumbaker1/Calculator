@@ -297,10 +297,10 @@ function calculateStickerPrice({
   const sqmTerm = sqmRate * (h + 2) * (w + 2) * 0.000001 + 0.005;
   const form100 = (qty * sqmTerm + 15 + 6.95) * vatMultiplier * shapeMultiplier;
 
-  // Live roll labels page: rounded (not up), no per-design or other add-ons.
+  // Roll labels: rounded (not up), +£1 per extra design, no other add-ons.
   if (pricingMode === "roll") {
-    const rollTotal = Math.round(form100 + 2) + setupCharge;
-    console.log("[Sticker pricing] roll breakdown:", { width: w, height: h, qty, sqmRate, vatMultiplier, rollTotal });
+    const rollTotal = Math.round(form100 + 2) + (toNumber(designs, 1) - 1) + setupCharge;
+    console.log("[Sticker pricing] roll breakdown:", { width: w, height: h, qty, designs, sqmRate, vatMultiplier, rollTotal });
     return Number(rollTotal.toFixed(2));
   }
 
